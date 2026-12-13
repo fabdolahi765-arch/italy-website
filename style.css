@@ -1,0 +1,502 @@
+
+/* ۱. استایل کلی صفحه */
+body {
+     
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Poppins',  sans-serif;
+
+/* فونت استاندارد و خوانا */
+    color: #060606; /* رنگ متن‌ها خاکستری تیره (برای چشم راحت‌تره) */
+    padding: 20px; /* یه حاشیه از همه طرف */
+}
+
+/* ۲. استایل عنوان اصلی (h1) */
+h1 {
+    color: #8f0707; /* رنگ قرمز ایتالیایی */
+    text-align: center; /* وسط‌چین کردن عنوان */
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.);
+    border-bottom: 3px solid #4caf50; /* یه خط سبز زیرش (پرچم ایتالیا!) */
+    padding-bottom: 15px;
+}
+
+/* ۳. استایل عنوان‌های فرعی (h2) */
+h2 {
+    color: #4caf50; /* رنگ سبز ایتالیایی */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    margin-top: 30px;
+}
+
+/* ۴. استایل پاراگراف‌ها (متن‌ها) */
+p {
+    font-size: 18px; /* بزرگتر کردن فونت متن */
+    line-height: 1.6; /* فاصله بین خطوط برای خوانایی بهتر */
+    color: #555555;
+}
+
+/* ۵. استایل لیست‌ها (غذاها، مکان‌ها و دانشگاه‌ها) */
+ul {
+    list-style-type: none; /* حذف اون نقطه‌های پیش‌فرض لیست */
+    padding-left: 0;
+}
+
+li {
+     /* پس‌زمینه سفید برای هر آیتم */
+    background-color: rgba(189, 183, 183, 0.8);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111111;
+    margin-bottom: 10px; /* فاصله بین هر خط */
+    padding: 20px; /* فاصله داخلی */
+    border-left: 10px solid #830b0b; /* یه نوار قرمز سمت چپ هر آیتم (خیلی شیکه!) */
+    box-shadow: 0 2px 4px rgba(124, 120, 120, 0.1); /* یه سایه خیلی ملایم */
+    border-radius: 5px; /* گرد کردن گوشه‌ها */
+    transition: transform 0.2s;
+}
+li:hover {transform: scale(1.02);}
+
+/* ۶. استایل خط جداکننده (hr) */
+hr {
+    border: 0;
+    height: 1px;
+    
+    margin: 40px 0;
+}
+/* تعریف متغیرها برای مدیریت راحت‌تر رنگ‌ها */
+:root {
+    --italy-green: #4caf50;
+    --italy-red: #d32f2f;
+    --italy-bg: #f0f8ff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+.immigration-ways {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    border-left: 5px solid var(--italy-green);
+}
+
+.pathway-list {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px; /* کمی فاصله بیشتر برای ظاهر بهتر */
+}
+
+.pathway-list li a {
+    background-color: var(--italy-bg);
+    color: var(--italy-red);
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 1px solid var(--italy-red);
+    font-weight: bold;
+    display: inline-block; /* برای اینکه transform درست کار کند */
+    transition: all 0.3s ease;
+}
+
+.pathway-list li a:hover {
+    background-color: var(--italy-red);
+    color: white;
+    transform: translateY(-3px); /* یک حرکت کوچک به سمت بالا برای حس تعاملی */
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3); /* سایه ملایم قرمز رنگ زیر دکمه */
+}
+/* ۱. استایل دکمه ماه/خورشید */
+.theme-btn {
+    position: fixed; /* دکمه همیشه روی صفحه میمونه */
+    top: 20px;
+    right: 20px; /* بالا سمت راست */
+    padding: 10px 15px;
+    font-size: 24px;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* همیشه روی بقیه المان‌ها باشه */
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ۲. تعریف متغیرهای حالت شب (تغییر رنگ‌ها) */
+body.dark-mode {
+    --italy-bg: #1e1e1e; /* پس‌زمینه تیره */
+    --shadow-color: rgba(0, 0, 0, 0.5); /* سایه‌ها تیره‌تر بشن */
+    background-color: #121212; /* پس‌زمینه کل صفحه */
+    color: #ffffff; /* متن‌ها سفید بشن */
+}
+
+/* ۳. تغییر رنگ کادرها و متن‌ها توی حالت شب */
+body.dark-mode .immigration-ways,
+body.dark-mode li,
+body.dark-mode .ad-button {
+    background-color: #2d2d2d; /* کادرها خاکستری تیره بشن */
+    color: #ffffff;
+    border-color: #444;
+}
+
+/* تغییر رنگ دکمه‌های ویزا در حالت شب */
+body.dark-mode .pathway-list li a {
+    background-color: #333;
+    color: var(--italy-red);
+}
+
+body.dark-mode .pathway-list li a:hover {
+    background-color: var(--italy-red);
+    color: white;
+}
+
+/* تغییر رنگ دکمه حالت شب به تیره */
+body.dark-mode .theme-btn {
+    background-color: #2d2d2d;
+    color: white;
+}
+/* =========================================
+   کدهای ریسپانسیو (برای گوشی و تبلت)
+   ========================================= */
+
+/* این خط میگه: "اگر عرض صفحه از ۷۶۸ پیکسل کمتر شد (یعنی گوشی یا تبلت بود)، این کارها رو انجام بده" */
+@media (max-width: 768px) {
+    
+    /* ۱. تنظیم فاصله‌های کل صفحه برای گوشی */
+    body {
+        padding: 10px;
+    }
+
+    /* ۲. کوچیک کردن تیتر اصلی که توی گوشی از صفحه بیرون نزنه */
+    h1 {
+        font-size: 28px;
+    }
+
+    /* ۳. عکس‌ها رو ریسپانسیو میکنیم (نذاریم از صفحه بزرگتر بشن) */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ۴. منوی راه‌های مهاجرت رو توی گوشی زیر هم می‌چینیم (نه کنار هم) */
+    .pathway-list {
+        flex-direction: column; /* به جای کنار هم، زیر هم قرار بگیرن */
+        gap: 10px;
+    }
+
+    /* ۵. دکمه‌های ویزا بیان کل عرض صفحه رو پر کنن که راحت‌تر کلیک بشن */
+    .pathway-list li a {
+        display: block;
+        text-align: center;
+    }
+
+    /* ۶. تنظیم دکمه ماه/خورشید برای گوشی (که روی متن نیفته) */
+    .theme-btn {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        font-size: 20px;
+    }
+}
+/* استایل بخش عبارات ایتالیایی */
+.phrases-section {
+    margin-top: 40px;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+/* تعریف در بخش اصلی */
+:root {
+    --text-primary: #333;
+     
+    /* رنگ‌های اصلی تم ایتالیا */
+    --italy-green: #6b8e23; 
+    --italy-red: #b33939; 
+    
+    /* رنگ‌های زمینه و سطوح */
+    --italy-bg: #fdfbf7; 
+    --italy-surface: #ffffff; /* برای کارت‌ها یا بخش‌هایی که روی پس‌زمینه قرار می‌گیرند */
+    
+    /* رنگ‌های متن */
+    --text-main: #2d3436;    /* متن اصلی */
+    --text-muted: #636e72;   /* متن‌های کمرنگ‌تر یا کم‌اهمیت‌تر */
+    
+    /* سایه‌ها */
+    --shadow-sm: 0 2px 4px var(--shadow-color);
+    --shadow-md: 0 4px 12px var(--shadow-color);
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+:root {
+    /* ... متغیرهای رنگی که قبلاً نوشتیم ... */
+
+    /* تعریف سیستم فاصله‌گذاری (Spacing System) */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 60px;
+
+    /* تعریف ارتفاع خطوط (Typography Spacing) */
+    --line-height-base: 1.8;
+    --line-height-tight: 1.4;
+}
+
+/* اعمال استایل‌ها با استفاده از متغیرها */
+
+section {
+    /* استفاده از متغیر برای padding و margin */
+    padding: var(--space-lg) var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+p {
+    line-height: var(--line-height-base);
+    /* بهتر است از متغیر رنگ متن که در مرحله قبل تعریف کردیم استفاده کنی */
+    color: var(--text-muted); 
+}
+
+h2 {
+    margin-bottom: var(--space-md);
+    /* تیترها معمولاً نیاز به ارتفاع خط کمتر دارند تا با متن‌ها متمایز شوند */
+    line-height: var(--line-height-tight);
+}
+:root {
+    /* ... سایر متغیرها ... */
+    
+    /* تعریف یک سایه نرم و هماهنگ با تم ایتالیایی */
+    --shadow-image: 0 12px 30px rgba(107, 142, 35, 0.15); /* استفاده از رنگ سبز زیتونی بسیار ملایم در سایه */
+    --img-radius: 12px;
+}
+
+img {
+    max-width: 100%;
+    height: auto; /* اضافه کردن این مورد برای حفظ تناسب ابعاد بسیار مهم است */
+    border-radius: var(--img-radius);
+    box-shadow: var(--shadow-image);
+    display: block;
+    margin: var(--space-lg) auto; /* استفاده از سیستم فاصله‌گذاری که قبلاً ساختیم */
+    
+    /* یک افکت بسیار ظریف برای جذابیت بیشتر هنگام هاور */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* افکت جالب برای وقتی کاربر ماوس را روی عکس می‌برد */
+img:hover {
+    transform: translateY(-5px); /* عکس کمی به سمت بالا حرکت می‌کند */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+.phrase-card {
+    background-color: var(--italy-surface, #fff);
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px var(--shadow-color, rgba(0, 0, 0, 0.08));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.phrase-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phrase-card {
+        transition: none;
+    }
+}
+
+
+/* مثال برای استفاده در بدنه سایت */
+body {
+    background-color: var(--italy-bg);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* یا هر فونت دیگری که انتخاب کردی */
+    line-height: 1.6;
+}
+
+.card {
+    background-color: var(--italy-surface);
+    box-shadow: var(--shadow-md);
+    border-left: 5px solid var(--italy-green); /* استفاده از رنگ سبز برای زیبایی بیشتر */
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.button-primary {
+    background-color: var(--italy-red);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button-primary:hover {
+    background-color: #8e2e2e; /* کمی تیره‌تر از قرمز اصلی برای حالت Hover */
+
+
+}
+
+/* در حالت شب */
+body.dark-mode {
+    --text-primary: #ffffff;
+}
+
+/* استفاده در کلاس شما */
+.phrase-category {
+    color: var(--text-primary);
+    /* بقیه کدها ... */
+}
+
+
+.phrases-grid {
+    display: grid;
+    /* این خط جادوییه: کارت‌ها رو طوری میچینه که با هر سایز صفحه هماهنگ بشن */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    width: 100;
+}
+
+.phrase-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    border-top: 4px solid var(--italy-green); /* نوار سبز بالای هر کارت */
+    transition: transform 0.3s ease;
+}
+
+.phrase-card:hover {
+    transform: translateY(-5px); /* افکت بالا پریدن موقع هاور */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.phrase-card h3 {
+    color: var(--italy-red);
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.phrase-card p {
+    color: #555;
+    font-size: 16px;
+    margin: 0;
+    word-wrap: break-word;
+    overflow: hidden;
+}
+
+/* برای حالت شب (Dark Mode) هم کارت‌ها رو تیره میکنیم */
+body.dark-mode .phrase-card {
+    background-color: #2d2d2d;
+    border-top-color: var(--italy-green);
+}
+body.dark-mode .phrase-card p {
+    color: #ccc;
+}
+/* استایل دکمه برگشت به بالا */
+#scrollTopBtn {
+    display: none; /* در ابتدا مخفی است */
+    position: fixed; /* روی صفحه ثابت میمونه */
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    font-size: 24px;
+    border: none;
+    outline: none;
+    background-color: var(--italy-red); /* رنگ قرمز ایتالیایی */
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%; /* دایره‌ای شکل */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+#scrollTopBtn:hover {
+    background-color: #b71c1c; /* قرمز تیره‌تر موقع هاور */
+    transform: scale(1.1);
+}
+/* استایل بخش نظر سنجی */
+.poll-section {
+    margin-top: var(--space-lg);
+    text-align: center;
+}
+
+.poll-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+.poll-btn {
+    background-color: var(--italy-surface);
+    color: var(--text-main);
+    border: 2px solid var(--italy-green);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.poll-btn:hover {
+    background-color: var(--italy-green);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* بخش نتایج */
+.poll-results {
+    max-width: 500px;
+    margin: 30px auto 0;
+    text-align: left;
+}
+
+.result-bar {
+    margin-bottom: 15px;
+}
+
+.result-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.bar-container {
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    height: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: var(--italy-green);
+    width: 0%;
+    transition: width 1s ease-in-out;
+}
+
+/* برای حالت شب */
+body.dark-mode .bar-container {
+    background-color: #444;
+}
+body.dark-mode .poll-btn {
+    background-color: #2d2d2d;
+    color: white;
+    border-color: var(--italy-green);
+}

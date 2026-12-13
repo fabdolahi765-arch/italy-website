@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="stylesheet"href="style.css">
+    <title>Explors Italy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <button id="theme-toggle"
+    class="theme-btn">🌙</button>
+    <script src="theme.js"></script>
+    
+
+    <!-- بخش1:عنوان و مقاله -->
+     <h1><em>Explor Beautiful Ttaly</em></h1>
+     <div style="text-align: center; margin-bottom: var(--space-lg);">
+        <a href="contact.html" class="button-primary" style="text-decoration: none; display: inline-block;">About & Contact</a>
+    </div>
+     
+     <p><strong>to Italy: A Land of History and Art.</strong> </p>
+     <p>Italy is a Beautiful country in southern europe. it is famous for its rich History, amazing art, and
+delicious food. rome, the capital city, has incredidle historical sites like
+the colosseum. Italy is also home to 
+the oldest univrsity in the world, the
+univrsity of bologna. whether you love
+food, History, or fashion Italy has
+something for everyone.</p>
+    <hr>
+
+    <!--بخش2:غذاها-->
+    <h2>Top Italian Foods</h2>
+    <p>Here are some of the most famous
+foods in Italy:</p>
+    <ul>
+        <li><a href="foods.html?food=pizza">pizza Margherita</a>
+        </li>
+        <li><a href="foods.html?food=pasta">pasta Carbonara</a>
+        </li>
+        <li><a href="foods.html?food=Lasagna">Lasagna</a>
+        </li>
+        <li><a href="foods.html?food=Risotto">Risotto</a>
+        </li>
+        <li><a href="foods.html?food=Gelato">Gelato</a>
+        </li>
+    </ul>
+    <hr>
+    <!-- بخش نظر سنجی -->
+    <section class="poll-section">
+        <h2>Which Italian food is your favorite?</h2>
+        <p>Click on your favorite food to see the results!</p>
+        
+        <div class="poll-options" id="poll-options">
+            <button class="poll-btn" data-food="pizza">🍕 Pizza</button>
+            <button class="poll-btn" data-food="pasta">🍝 Pasta</button>
+            <button class="poll-btn" data-food="lasagna">🥘 Lasagna</button>
+            <button class="poll-btn" data-food="gelato">🍨 Gelato</button>
+        </div>
+
+        <!-- اینجا نتایج نشون داده میشه، اولش مخفیه -->
+        <div class="poll-results" id="poll-results" style="display: none;">
+            <!-- نتیجه‌ها با جاوا اسکریپت اینجا ساخته میشن -->
+        </div>
+    </section>
+
+
+    <hr>
+
+
+    <!--بخش3: مکان های تاریخی-->
+    <h2>historical sites & Attractions</h2>
+
+    <ul>
+       <li><a href="colosseum.html">The Colosseum (Rome) </a>
+    </li>
+       <li><a href="pisa.html">the Leanding Tower of Pisa</a>
+    </li>
+       <li><a href="venice.html">the Venice Canals</a>
+    </li>
+       <li><a href="vaticon.html">the vatican City</a>
+    </li> 
+
+    </ul>
+
+    <hr>
+
+    <!--بخش :4دانشگاها-->
+    <h2>Top universities</h2>
+    <ul>
+        <li><a href="universities.html?uni=bologna">universities of bologna </a></li>
+        <li><a href="universities.html?uni=sapienza"> Sapienza university of Rome</a></li>
+        <li><a href="universities.html?uni=polimi">politecnico  di Milano</a></li>
+        <hr>
+
+<!-- استفاده از تگ semantic یعنی section برای مشخص کردن یک بخش مجزا -->
+<section class="immigration-ways">
+    <h2>Ways to Immigrate to Italy</h2>
+    <p>Are you planning to move to Italy? Here are the most common pathways:</p>
+    <section class="phrases-section">
+        <h2>Useful Italian Phrases</h2>
+        <p>Learn some essential words before your trip to Italy:</p>
+        
+        <!-- دسته اول: احوال پرسی -->
+        <h3 class="phrase-category">👋 Greetings & Basics</h3>
+        <div class="phrases-grid">
+            <div class="phrase-card"><h3>Ciao</h3><p>Hello / Goodbye</p></div>
+            <div class="phrase-card"><h3>Buongiorno</h3><p>Good morning</p></div>
+            <div class="phrase-card"><h3>Buonasera</h3><p>Good evening</p></div>
+            <div class="phrase-card"><h3>Arrivederci</h3><p>Goodbye (formal)</p></div>
+            <div class="phrase-card"><h3>Per favore</h3><p>Please</p></div>
+            <div class="phrase-card"><h3>Grazie mille</h3><p>Thank you very much</p></div>
+            <div class="phrase-card"><h3>Prego</h3><p>You're welcome</p></div>
+            <div class="phrase-card"><h3>Mi scusi</h3><p>Excuse me (formal)</p></div>
+        </div>
+
+        <!-- دسته دوم: غذا و خرید -->
+        <h3 class="phrase-category">🍕 At the Restaurant & Shopping</h3>
+        <div class="phrases-grid">
+            <div class="phrase-card"><h3>Quanto costa?</h3><p>How much is it?</p></div>
+            <div class="phrase-card"><h3>Il conto, per favore</h3><p>The bill, please</p></div>
+            <div class="phrase-card"><h3>Un tavolo per due</h3><p>A table for two</p></div>
+            <div class="phrase-card"><h3>Vorrei ordinare</h3><p>I would like to order</p></div>
+            <div class="phrase-card"><h3>Delizioso!</h3><p>Delicious!</p></div>
+            <div class="phrase-card"><h3>Sono vegetariano/a</h3><p>I am vegetarian</p></div>
+            <div class="phrase-card"><h3>Posso pagare con la carta?</h3><p>Can I pay by card?</p></div>
+        </div>
+
+        <!-- دسته سوم: مسیر یابی -->
+        <h3 class="phrase-category">🗺️ Directions & Travel</h3>
+        <div class="phrases-grid">
+            <div class="phrase-card"><h3>Dov'è il bagno?</h3><p>Where is the bathroom?</p></div>
+            <div class="phrase-card"><h3>Dov'è la stazione?</h3><p>Where is the train station?</p></div>
+            <div class="phrase-card"><h3>A destra</h3><p>To the right</p></div>
+            <div class="phrase-card"><h3>A sinistra</h3><p>To the left</p></div>
+            <div class="phrase-card"><h3>Sempre dritto</h3><p>Straight ahead</p></div>
+            <div class="phrase-card"><h3>Parla inglese?</h3><p>Do you speak English?</p></div>
+            <div class="phrase-card"><h3>Non capisco</h3><p>I don't understand</p></div>
+        </div>
+
+        <!-- دسته چهارم: موقعیت اضطراری -->
+        <h3 class="phrase-category">🚨 Emergency</h3>
+        <div class="phrases-grid">
+            <div class="phrase-card"><h3>Aiuto!</h3><p>Help!</p></div>
+            <div class="phrase-card"><h3>Ho bisogno di un medico</h3><p>I need a doctor</p></div>
+            <div class="phrase-card"><h3>Chiami la polizia</h3><p>Call the police</p></div>
+        </div>
+    </section>
+    
+    <!-- استفاده از تگ nav برای منوها، این کار به گوگل می‌فهماند که این بخش، منوی ناوبری است -->
+    <nav aria-label="Immigration pathways">
+        <ul class="pathway-list">
+            <li><a href="immigration.html?type=work">Work Visa</a></li>
+            <li><a href="immigration.html?type=study">Study Visa</a></li>
+            <li><a href="immigration.html?type=investor">Investor Visa</a></li>
+            <li><a href="immigration.html?type=family">Family Reunification</a></li>
+        </ul>
+    </nav>
+</section>
+
+    </ul>
+    <!-- دکمه برگشت به بالا -->
+    <button id="scrollTopBtn" title="Go to top">⬆️</button>
+    
+    <script src="theme.js"></script>
+
+    
+</body>
+</html>
