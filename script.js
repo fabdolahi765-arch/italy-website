@@ -24,7 +24,7 @@ const foods = {
     },
     Lasagna: {
         name: "Lasagna",
-        image: "lasagna.jpg",
+        image: "Lasagna.jpg",
         description: "Lasagna is a classic Italian dish made with layers of pasta, meat sauce, and cheese.",
         recipe: `
             <h3>Ingredients:</h3>
